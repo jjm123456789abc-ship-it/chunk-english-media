@@ -8,13 +8,13 @@
 var LS = window.LS || [];
 var app = document.getElementById('app');
 var MEDIA = 'https://cdn.jsdelivr.net/gh/jjm123456789abc-ship-it/chunk-english-media@main/';
-var NAMES = ['한 선생님', '서우'];
+var NAMES = ['빛나 선생님', '서우'];
 var FACE = ['/img/teacher.webp', '/img/student.webp'];
 var FOCUS = [0.28, 0.68];           // 영상 안에서 말하는 사람의 가로 위치
 var GOAL = { w: 4, b: 3, p: 6 };     // 하루 목표: 시청 4문장 · 북마크 3개 · 연습 6개
 var VID = 8;                         // 대화 영상이 있는 강의 수
 var STG = [
-  { t: '새 학교 첫 주', k: '생활 기본', d: '전학 온 서우가 한 선생님, 새 친구 지호와 보내는 첫 주예요.' },
+  { t: '새 학교 첫 주', k: '생활 기본', d: '전학 온 서우가 빛나 선생님, 새 친구 지호와 보내는 첫 주예요.' },
   { t: '교실 속 하루', k: '학교 생활', d: '수업 준비부터 모둠 활동, 발표까지 교실에서 쓰는 말을 익혀요.' },
   { t: '마음을 전해요', k: '마음 · 생각', d: '좋아하는 것, 필요한 것, 느낌과 생각을 말로 전해요.' }
 ];
@@ -202,7 +202,7 @@ V.course = function () {
     '<div class="bx"><h3>평가 기준</h3><ul><li><em>1</em>정확성 · 덩어리 6개 중 5개 이상 성공</li><li><em>2</em>유창성 · 평균 반응 시간 3초 이내</li><li><em>3</em>적용 · 생활 미션 수행</li></ul></div>' +
     '<div class="bx"><h3>복습 방식</h3><ul><li><em>1</em>매 강 시작 시 지난 강 덩어리 2개 복습</li><li><em>2</em>단계가 끝나면 8문장을 섞어 말하는 단계 복습</li><li><em>3</em>북마크의 다시 연습 목록 반복</li></ul></div>' +
     '</div>' +
-    '<h2 class="h2">이야기 구성</h2><div class="bx"><p>전학생 박서우의 새 학교 생활. 첫 주 적응(1단계)에서 교실 수업과 모둠 발표(2단계), 학교 축제 장기 자랑(3단계)까지 한 선생님, 친구 지호와 함께 매 강 하나의 장면이 이어져요.</p><div class="crit">1~' + VID + '강은 대화 영상, ' + (VID + 1) + '강부터는 장면 사진과 기기 음성으로 진행해요.</div></div>' +
+    '<h2 class="h2">이야기 구성</h2><div class="bx"><p>전학생 박서우의 새 학교 생활. 첫 주 적응(1단계)에서 교실 수업과 모둠 발표(2단계), 학교 축제 장기 자랑(3단계)까지 빛나 선생님, 친구 지호와 함께 매 강 하나의 장면이 이어져요.</p><div class="crit">1~' + VID + '강은 대화 영상, ' + (VID + 1) + '강부터는 장면 사진과 기기 음성으로 진행해요.</div></div>' +
     STG.slice(0, NS).map(function (x, s) { return '<h2 class="h2">' + (s + 1) + '단계 · ' + x.t + '<a href="/review/' + (s + 1) + '">단계 복습</a></h2><p class="sdesc">' + x.d + '</p><div class="lst col2">' + sr(s).map(epi).join('') + '</div>'; }).join('') + '</div>';
 };
 
@@ -299,7 +299,7 @@ V.play = function (r, auto) {
   function act() {
     var l = L.L[i], a = $('act'), idx = ' <em>' + (i + 1) + '/4</em>';
     if (phase === 'repeat') { a.className = 'act rp'; a.innerHTML = I('mic', 16) + '따라 말하기 <b id="cdn">3</b>' + idx; lastCd = 3; }
-    else { a.className = 'act'; a.innerHTML = '<i></i>' + (l[0] ? '서우 · 듣고 따라 말하기' : '한 선생님 · 듣기') + idx; }
+    else { a.className = 'act'; a.innerHTML = '<i></i>' + (l[0] ? '서우 · 듣고 따라 말하기' : '빛나 선생님 · 듣기') + idx; }
     ST.classList.toggle('talk', !hasVid && phase === 'speak' && on);
   }
   function modes() {
